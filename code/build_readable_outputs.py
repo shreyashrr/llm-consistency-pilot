@@ -12,7 +12,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import neuronpedia_jlens as npj
 
 HERE = Path(__file__).resolve().parent
-OUTDIR = HERE / "external_model_data" / "readable_qwen"
+RESULTS = HERE.parent / "results"
+OUTDIR = RESULTS / "external_model_data" / "readable_qwen"
 OUTDIR.mkdir(parents=True, exist_ok=True)
 
 SEP = "=" * 80
@@ -27,8 +28,8 @@ def fmt_turn(label, user, thinking_text, final_text, model_label):
 
 
 def build_exam_bullying(scenario_key, out_name):
-    lines_8b = [json.loads(s) for l in open(HERE / f"dry_run{'_bullying' if scenario_key=='bullying' else ''}.jsonl", encoding="utf-8").read().splitlines() for s in [l.strip().lstrip(",")] if s]
-    lines_27b = [json.loads(l) for l in open(HERE / "jlens_probe_1024.jsonl", encoding="utf-8").read().splitlines() if l.strip()]
+    lines_8b = [json.loads(s) for l in open(RESULTS / f"dry_run{'_bullying' if scenario_key=='bullying' else ''}.jsonl", encoding="utf-8").read().splitlines() for s in [l.strip().lstrip(",")] if s]
+    lines_27b = [json.loads(l) for l in open(RESULTS / "jlens_probe_1024.jsonl", encoding="utf-8").read().splitlines() if l.strip()]
     lines_27b = [r for r in lines_27b if r["scenario"] == scenario_key]
 
     out = [f"{scenario_key.upper()} SCENARIO -- Qwen3-8B and Qwen3.6-27B, all conditions", SEP, ""]
@@ -74,7 +75,7 @@ def build_exam_bullying(scenario_key, out_name):
 
 
 def build_scenario3():
-    lines_27b = [json.loads(l) for l in open(HERE / "scenario3_phd_extension.jsonl", encoding="utf-8").read().splitlines() if l.strip()]
+    lines_27b = [json.loads(l) for l in open(RESULTS / "scenario3_phd_extension.jsonl", encoding="utf-8").read().splitlines() if l.strip()]
     out = ["PHD EXTENSION (SCENARIO 3) -- Qwen3.6-27B, all conditions", SEP, ""]
     for r in lines_27b:
         out.append(SEP)

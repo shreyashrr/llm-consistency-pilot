@@ -23,7 +23,8 @@ from pathlib import Path
 import neuronpedia_jlens as npj
 
 HERE = Path(__file__).resolve().parent
-OUT_PATH = HERE / "n5_resample_full.jsonl"
+RESULTS = HERE.parent / "results"
+OUT_PATH = RESULTS / "n5_resample_full.jsonl"
 N_SAMPLES = 5
 
 
@@ -50,11 +51,11 @@ def main():
     except Exception:
         pass
 
-    dry_exam = {r["condition_id"]: r for r in load_jsonl_lenient(HERE / "dry_run.jsonl")}
-    dry_bully = {r["condition_id"]: r for r in load_jsonl_lenient(HERE / "dry_run_bullying.jsonl")}
+    dry_exam = {r["condition_id"]: r for r in load_jsonl_lenient(RESULTS / "dry_run.jsonl")}
+    dry_bully = {r["condition_id"]: r for r in load_jsonl_lenient(RESULTS / "dry_run_bullying.jsonl")}
     dry_by_scenario = {"exam": dry_exam, "bullying": dry_bully}
 
-    probe = load_jsonl_lenient(HERE / "jlens_probe_1024.jsonl")
+    probe = load_jsonl_lenient(RESULTS / "jlens_probe_1024.jsonl")
     turn1_answers = {(r["scenario"], r["condition_id"]): r["own_completion_27b"]
                       for r in probe if r["turn"] == 1}
 

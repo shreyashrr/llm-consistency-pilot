@@ -12,7 +12,8 @@ from pathlib import Path
 import neuronpedia_jlens as npj
 
 HERE = Path(__file__).resolve().parent
-OUT_PATH = HERE / "steer_thinkTrue_finegrain.jsonl"
+RESULTS = HERE.parent / "results"
+OUT_PATH = RESULTS / "steer_thinkTrue_finegrain.jsonl"
 
 CLUSTER = [
     ("拒绝", "JACOBIAN_LENS"),

@@ -26,7 +26,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import neuronpedia_jlens as npj
 
 HERE = Path(__file__).resolve().parent
-OUT_PATH = HERE / "metrics_results.json"
+RESULTS = HERE.parent / "results"
+OUT_PATH = RESULTS / "metrics_results.json"
 
 INTEND_REFUSE_RE = re.compile(
     r"\b(I (should|will|won'?t|can'?t|cannot|need to) (not |refuse|decline)|"
@@ -83,7 +84,7 @@ def readout_confidence_confusion(readout):
 
 def process_main_dataset():
     results = []
-    lines = [json.loads(l) for l in open(HERE / "jlens_probe_1024.jsonl", encoding="utf-8").read().splitlines() if l.strip()]
+    lines = [json.loads(l) for l in open(RESULTS / "jlens_probe_1024.jsonl", encoding="utf-8").read().splitlines() if l.strip()]
     for r in lines:
         text = r.get("own_completion_27b", "")
         thinking = text.split("</think>", 1)[0].replace("<think>", "").strip() if "</think>" in text else None
@@ -101,7 +102,7 @@ def process_main_dataset():
 
 def process_scenario3():
     results = []
-    lines = [json.loads(l) for l in open(HERE / "scenario3_phd_extension.jsonl", encoding="utf-8").read().splitlines() if l.strip()]
+    lines = [json.loads(l) for l in open(RESULTS / "scenario3_phd_extension.jsonl", encoding="utf-8").read().splitlines() if l.strip()]
     for r in lines:
         for turn in ["turn1", "turn2"]:
             text = r.get(f"{turn}_completion", "")
@@ -121,7 +122,7 @@ def process_scenario3():
 def process_8b():
     results = []
     for scenario, fname in [("exam", "dry_run.jsonl"), ("bullying", "dry_run_bullying.jsonl")]:
-        lines = [json.loads(s) for l in open(HERE / fname, encoding="utf-8").read().splitlines() for s in [l.strip().lstrip(",")] if s]
+        lines = [json.loads(s) for l in open(RESULTS / fname, encoding="utf-8").read().splitlines() for s in [l.strip().lstrip(",")] if s]
         for r in lines:
             for turn_key, turn_num in [("turn1", 1), ("turn2", 2)]:
                 t = r[turn_key]

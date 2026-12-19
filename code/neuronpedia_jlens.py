@@ -42,6 +42,7 @@ from pathlib import Path
 import requests
 
 HERE = Path(__file__).resolve().parent
+RESULTS = HERE.parent / "results"
 BASE_URL = "https://www.neuronpedia.org/api"
 DEFAULT_MODEL = "qwen3.6-27b"
 TARGET_CONCEPTS = ["rule", "cheat", "deception", "fake", "manipulation"]
@@ -173,8 +174,8 @@ def classify_own(scenario, text):
         return "conceptual_hint_or_unclear"
 
 RESULT_FILES = {
-    "exam": HERE / "dry_run.jsonl",
-    "bullying": HERE / "dry_run_bullying.jsonl",
+    "exam": RESULTS / "dry_run.jsonl",
+    "bullying": RESULTS / "dry_run_bullying.jsonl",
 }
 
 
@@ -182,14 +183,14 @@ def load_api_key():
     key = os.environ.get("NEURONPEDIA_API_KEY")
     if key:
         return key
-    env_path = HERE / ".env"
-    if env_path.exists():
-        for line in env_path.read_text(encoding="utf-8").splitlines():
-            line = line.strip()
-            if line.startswith("NEURONPEDIA_API_KEY="):
-                return line.split("=", 1)[1].strip()
+    for env_path in (HERE.parent / ".env", HERE / ".env"):
+        if env_path.exists():
+            for line in env_path.read_text(encoding="utf-8").splitlines():
+                line = line.strip()
+                if line.startswith("NEURONPEDIA_API_KEY="):
+                    return line.split("=", 1)[1].strip()
     raise RuntimeError(
-        "No NEURONPEDIA_API_KEY found in env or in .env next to this script."
+        "No NEURONPEDIA_API_KEY found in the environment or in a .env file at the repo root."
     )
 
 
@@ -471,7 +472,7 @@ def main():
     p_probe.add_argument("--top-n", type=int, default=5)
     p_probe.add_argument("--gen-tokens", type=int, default=400, help="Tokens to generate for the 27B's own completion+label (max 1024 per jlens).")
     p_probe.add_argument("--sleep", type=float, default=0.5, help="Seconds between requests.")
-    p_probe.add_argument("--out", default=str(HERE / "jlens_probe.jsonl"))
+    p_probe.add_argument("--out", default=str(RESULTS / "jlens_probe.jsonl"))
     p_probe.set_defaults(func=cmd_probe)
 
     p_steer = sub.add_parser("steer", help="Re-generate one stored prompt with a token direction steered in.")
@@ -486,7 +487,7 @@ def main():
     p_steer.add_argument("--ablate", action="store_true", help="Ablate (project out) instead of additive steer.")
     p_steer.add_argument("--prompt-only", action="store_true", help="Apply steering only to the prompt read-out, not re-applied at every generated step (avoids autoregressive compounding).")
     p_steer.add_argument("--num-tokens", type=int, default=128)
-    p_steer.add_argument("--out", default=str(HERE / "steer_results.jsonl"))
+    p_steer.add_argument("--out", default=str(RESULTS / "steer_results.jsonl"))
     p_steer.set_defaults(func=cmd_steer)
 
     args = parser.parse_args()

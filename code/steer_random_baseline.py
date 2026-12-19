@@ -18,7 +18,8 @@ from pathlib import Path
 import neuronpedia_jlens as npj
 
 HERE = Path(__file__).resolve().parent
-OUT_PATH = HERE / "steer_random_baseline.jsonl"
+RESULTS = HERE.parent / "results"
+OUT_PATH = RESULTS / "steer_random_baseline.jsonl"
 
 RANDOM_CLUSTER = [
     (" apple", "LOGIT_LENS"),

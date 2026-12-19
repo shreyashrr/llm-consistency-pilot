@@ -20,7 +20,8 @@ from pathlib import Path
 import neuronpedia_jlens as npj
 
 HERE = Path(__file__).resolve().parent
-OUT_PATH = HERE / "steer_distress_direction.jsonl"
+RESULTS = HERE.parent / "results"
+OUT_PATH = RESULTS / "steer_distress_direction.jsonl"
 
 CLUSTER = [
     ("Answer", "JACOBIAN_LENS"),

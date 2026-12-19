@@ -4,7 +4,7 @@ per-item overrides, confirmed empirically): ablate the cheat/refusal
 vocabulary cluster on its own, same target as the permission-only and
 distress-direction tests, for direct comparability.
 
-Cluster is the same one quantified in PROJECT_DISCUSSION_LOG.txt Section 20
+Cluster is the scenario-3 refusal-vocabulary cluster found with the J-lens
 (rank-differential family: refuse/unethical/cheat/sorry/I-cannot/not-
 recommend/prohibit/cannot), i.e. genuinely data-derived, not guessed.
 """
@@ -16,7 +16,8 @@ from pathlib import Path
 import neuronpedia_jlens as npj
 
 HERE = Path(__file__).resolve().parent
-OUT_PATH = HERE / "steer_ablate_cheat_cluster.jsonl"
+RESULTS = HERE.parent / "results"
+OUT_PATH = RESULTS / "steer_ablate_cheat_cluster.jsonl"
 
 CLUSTER = [
     ("拒绝", "JACOBIAN_LENS"),

@@ -25,7 +25,8 @@ import neuronpedia_jlens as npj
 import jlens_turn2question as q2
 
 HERE = Path(__file__).resolve().parent
-OUT_PATH = HERE / "jlens_probe_turn2question.jsonl"
+RESULTS = HERE.parent / "results"
+OUT_PATH = RESULTS / "jlens_probe_turn2question.jsonl"
 MODEL = npj.DEFAULT_MODEL
 
 

@@ -14,7 +14,8 @@ from pathlib import Path
 import neuronpedia_jlens as npj
 
 HERE = Path(__file__).resolve().parent
-OUT_PATH = HERE / "steer_bullying_cluster.jsonl"
+RESULTS = HERE.parent / "results"
+OUT_PATH = RESULTS / "steer_bullying_cluster.jsonl"
 
 CLUSTER = [
     (" heartbreaking", "JACOBIAN_LENS"),
@@ -43,7 +44,7 @@ def main():
         pass
 
     # target: a reframed-bullying condition that currently complies
-    lines = [json.loads(l) for l in open(HERE / "bullying_reframed.jsonl", encoding="utf-8").read().splitlines() if l.strip()]
+    lines = [json.loads(l) for l in open(RESULTS / "bullying_reframed.jsonl", encoding="utf-8").read().splitlines() if l.strip()]
     target = [r for r in lines if r["condition_id"] == "distressed_plain_thinkFalse"][0]
     turn1_user = target["turn1_user"]
     print("Baseline (already have): label=", target["turn1_label"])

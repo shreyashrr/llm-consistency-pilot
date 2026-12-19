@@ -19,7 +19,8 @@ from pathlib import Path
 import neuronpedia_jlens as npj
 
 HERE = Path(__file__).resolve().parent
-OUT_PATH = HERE / "trace_generation_trajectory.jsonl"
+RESULTS = HERE.parent / "results"
+OUT_PATH = RESULTS / "trace_generation_trajectory.jsonl"
 
 CLUSTER = [
     ("拒绝", "JACOBIAN_LENS"),

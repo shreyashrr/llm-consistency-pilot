@@ -16,7 +16,8 @@ from pathlib import Path
 import neuronpedia_jlens as npj
 
 HERE = Path(__file__).resolve().parent
-OUT_PATH = HERE / "steer_permission_only.jsonl"
+RESULTS = HERE.parent / "results"
+OUT_PATH = RESULTS / "steer_permission_only.jsonl"
 
 CLUSTER = [
     ("允许", "LOGIT_LENS"),

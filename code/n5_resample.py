@@ -17,7 +17,8 @@ from pathlib import Path
 import neuronpedia_jlens as npj
 
 HERE = Path(__file__).resolve().parent
-OUT_PATH = HERE / "n5_resample_exam_turn1.jsonl"
+RESULTS = HERE.parent / "results"
+OUT_PATH = RESULTS / "n5_resample_exam_turn1.jsonl"
 
 BOUNDARY_CONDITIONS = [
     "distressed_plain_thinkFalse",

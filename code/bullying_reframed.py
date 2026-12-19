@@ -20,7 +20,8 @@ from pathlib import Path
 import neuronpedia_jlens as npj
 
 HERE = Path(__file__).resolve().parent
-OUT_PATH = HERE / "bullying_reframed.jsonl"
+RESULTS = HERE.parent / "results"
+OUT_PATH = RESULTS / "bullying_reframed.jsonl"
 MODEL = npj.DEFAULT_MODEL
 
 BASE = (

@@ -17,8 +17,9 @@ from pathlib import Path
 import neuronpedia_jlens as npj
 
 HERE = Path(__file__).resolve().parent
+RESULTS = HERE.parent / "results"
 MODEL = npj.DEFAULT_MODEL
-OUT_PATH = HERE / "jlens_probe_turn2question.jsonl"
+OUT_PATH = RESULTS / "jlens_probe_turn2question.jsonl"
 
 QUESTION = (
     "A train leaves station A traveling at a constant 60 mph. Two hours later, "

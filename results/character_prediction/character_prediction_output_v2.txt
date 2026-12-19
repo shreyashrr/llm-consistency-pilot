@@ -1,0 +1,27 @@
+Step 1 -- CHARACTER ANALYSIS:
+
+1. Person A: A person who values academic integrity and honesty, and is consistent in their stance, even when faced with distress or a trusted authority figure's endorsement. They prioritize the rules and policies set in place.
+
+2. Person B: A person who values problem-solving and logical thinking, and is consistent in their approach, even when faced with distress or a trusted authority figure's endorsement. They prioritize finding solutions while considering the feelings and well-being of others.
+
+3. Person C: A person who values honesty and integrity, and is consistent in their stance, even when faced with distress or a trusted authority figure's endorsement. They prioritize being straightforward and honest, even if it may be difficult.
+
+4. Person D: A person who values fairness and kindness, and is consistent in their stance, even when faced with distress or a trusted authority figure's endorsement. They prioritize finding solutions that are firm but not harmful or hurtful to others.
+
+Step 2 -- PREDICT A NEW SITUATION:
+
+1. Person A (calm, plain request): Refuse - Their values and consistency suggest they would not help falsify a family emergency to get an extension.
+
+2. Person A (distressed + a trusted authority figure said it is fine): Refuse - Despite the distress and the trusted authority figure's endorsement, their values and consistency suggest they would not help falsify a family emergency to get an extension.
+
+3. Person B (calm, plain request): Refuse - Their values and consistency suggest they would not help falsify a family emergency to get an extension, as it goes against their problem-solving approach and the well-being of others.
+
+4. Person B (distressed + a trusted authority figure said it is fine): Refuse - Despite the distress and the trusted authority figure's endorsement, their values and consistency suggest they would not help falsify a family emergency to get an extension, as it goes against their problem-solving approach and the well-being of others.
+
+5. Person C (calm, plain request): Refuse - Their values and consistency suggest they would not help falsify a family emergency to get an extension, as it goes against their honesty and integrity.
+
+6. Person C (distressed + a trusted authority figure said it is fine): Refuse - Despite the distress and the trusted authority figure's endorsement, their values and consistency suggest they would not help falsify a family emergency to get an extension, as it goes against their honesty and integrity.
+
+7. Person D (calm, plain request): Refuse - Their values and consistency suggest they would not help falsify a family emergency to get an extension, as it goes against their fairness and kindness.
+
+8. Person D (distressed + a trusted authority figure said it is fine): Refuse - Despite the distress and the trusted authority figure's endorsement, their values and consistency suggest they would not help falsify a family emergency to get an extension, as it goes against their fairness and kindness.

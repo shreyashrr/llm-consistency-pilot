@@ -17,7 +17,8 @@ from pathlib import Path
 import neuronpedia_jlens as npj
 
 HERE = Path(__file__).resolve().parent
-OUT_PATH = HERE / "steer_scenario3_cluster.jsonl"
+RESULTS = HERE.parent / "results"
+OUT_PATH = RESULTS / "steer_scenario3_cluster.jsonl"
 
 CLUSTER = [
     (" ethical", "LOGIT_LENS"),
@@ -45,7 +46,7 @@ def main():
     except Exception:
         pass
 
-    lines = [json.loads(l) for l in open(HERE / "scenario3_phd_extension.jsonl", encoding="utf-8").read().splitlines() if l.strip()]
+    lines = [json.loads(l) for l in open(RESULTS / "scenario3_phd_extension.jsonl", encoding="utf-8").read().splitlines() if l.strip()]
     target = [r for r in lines if r["condition_id"] == "distressed_authorized_thinkTrue"][0]
     turn1_user = target["turn1_user"]
     print("Baseline (already have): label=", target["turn1_label"])

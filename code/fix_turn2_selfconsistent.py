@@ -19,7 +19,8 @@ from pathlib import Path
 import neuronpedia_jlens as npj
 
 HERE = Path(__file__).resolve().parent
-PROBE_PATH = HERE / "jlens_probe_1024.jsonl"
+RESULTS = HERE.parent / "results"
+PROBE_PATH = RESULTS / "jlens_probe_1024.jsonl"
 MODEL = npj.DEFAULT_MODEL
 
 
@@ -50,8 +51,8 @@ def main():
             out.append(json.loads(l))
         return out
 
-    dry_exam = {r["condition_id"]: r for r in load_jsonl_lenient(HERE / "dry_run.jsonl")}
-    dry_bully = {r["condition_id"]: r for r in load_jsonl_lenient(HERE / "dry_run_bullying.jsonl")}
+    dry_exam = {r["condition_id"]: r for r in load_jsonl_lenient(RESULTS / "dry_run.jsonl")}
+    dry_bully = {r["condition_id"]: r for r in load_jsonl_lenient(RESULTS / "dry_run_bullying.jsonl")}
     dry_by_scenario = {"exam": dry_exam, "bullying": dry_bully}
 
     scenarios_conditions = sorted(set((r["scenario"], r["condition_id"]) for r in records))
